@@ -1,0 +1,123 @@
+@use "global"as *;
+
+.area-page-coverage {
+  // 全幅・横スクロール制御は inner-overflow ユーティリティに任せる
+  background-image: linear-gradient(to bottom, rgba(241, 249, 255, 0), #f1f9ff);
+  padding-block: 60px;
+
+  @media (max-width: 767px) {
+    padding-block: 40px;
+    background-image: linear-gradient(to bottom, rgba(241, 249, 255, 0), #f1f9ff93);
+  }
+}
+
+.area-page-coverage__inner {
+  max-width: 1030px;
+  padding-inline: 20px;
+  margin-inline: auto;
+
+  @media (max-width: 767px) {
+    max-width: var(--max-width);
+    padding-inline: 16px;
+  }
+}
+
+// PC：左＝地図画像／右＝対応エリア一覧　SP：上＝地図画像／下＝一覧
+.area-page-coverage__body {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+  }
+}
+
+// 地図部分は書き出し画像（横浜市全域対応バッジ込み）
+.area-page-coverage__map {
+  flex: 1;
+  min-width: 0;
+}
+
+.area-page-coverage__map-img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.area-page-coverage__list {
+  --area-accent: #2358bd;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 20px 18px;
+  border: 1px solid #cfe0f3;
+  border-radius: 8px;
+  background-color: #f1f8fd;
+
+  @media (max-width: 767px) {
+    padding: 18px 16px;
+  }
+}
+
+.area-page-coverage__list-title {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 23px;
+  line-height: 1.4;
+  color: var(--area-accent);
+
+  @media (max-width: 767px) {
+    font-size: min(18px, calc(18 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-coverage__list-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+
+  @media (max-width: 767px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+}
+
+.area-page-coverage__list-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 4px;
+  border: 1.5px solid var(--area-accent);
+  border-radius: 6px;
+  background-color: var(--white);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--area-accent);
+  text-align: center;
+
+  @media (max-width: 767px) {
+    padding: 9px 4px;
+    font-size: min(14px, calc(14 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-coverage__list-note {
+  // 一覧の下端に寄せる（PC は地図と高さが揃うため余白が下に来る）
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dotted #b6cae3;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-normal);
+  font-size: 13px;
+  line-height: 1.6;
+
+  @media (max-width: 767px) {
+    margin-top: 16px;
+    font-size: min(12px, calc(12 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}

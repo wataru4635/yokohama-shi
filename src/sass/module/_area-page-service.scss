@@ -1,0 +1,508 @@
+@use "global"as *;
+
+.area-page-service {
+  // 全幅・横スクロール制御は inner-overflow ユーティリティに任せる
+}
+
+.area-page-service__inner {
+  max-width: 1165px;
+  padding-block: 60px;
+  padding-inline: 20px;
+  margin-inline: auto;
+
+  @media (max-width: 767px) {
+    max-width: var(--max-width);
+    padding-block: 40px;
+    padding-inline: 16px;
+  }
+}
+
+.area-page-service__head {
+  text-align: center;
+}
+
+.area-page-service__lead {
+  margin-top: 5px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-normal);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #000;
+
+  @media (max-width: 767px) {
+    font-size: min(12px, calc(12 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+/* ===============================================
+# カード（4列）／カード部分の全体幅は 1125px
+=============================================== */
+.area-page-service__cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 7px;
+  max-width: 1125px;
+  margin-top: 40px;
+  margin-inline: auto;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+    max-width: 500px;
+    margin-top: 28px;
+  }
+}
+
+.area-page-service__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+  border-radius: 10px;
+  background-color: var(--white);
+  box-shadow: 0 0 10px rgba(80, 85, 90, 0.2);
+
+  @media (max-width: 767px) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px 5px;
+  }
+}
+
+// カード別テーマ（アクセント色・テキスト色・チェック背景の淡色）
+.area-page-service__card--mansion {
+  --accent: #005acf;
+  --accent-text: #0059ce;
+  --tint: #f4f7fd;
+}
+
+.area-page-service__card--gas {
+  --accent: #fd6f1d;
+  --accent-text: #fd6a02;
+  --tint: #fef9f4;
+}
+
+.area-page-service__card--eco {
+  --accent: #059548;
+  --accent-text: #028539;
+  --tint: #f7faf7;
+}
+
+.area-page-service__card--hybrid {
+  --accent: #f5a902;
+  --accent-text: #f5a701;
+  --tint: #fefaf3;
+}
+
+// マンション向けのアイコン＋写真は書き出した一枚画像（PC）／SP は左の一枚画像に差し替え
+.area-page-service__card-image {
+  width: 100%;
+  line-height: 0;
+
+  @media (max-width: 767px) {
+    flex-shrink: 0;
+    width: 130px;
+  }
+}
+
+.area-page-service__card-image img {
+  width: 100%;
+  height: auto;
+}
+
+.area-page-service__card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+
+  @media (max-width: 767px) {
+    flex: 1;
+    min-width: 0;
+    align-items: flex-start;
+  }
+}
+
+// バッジ（アウトラインピル）。SP は左の一枚画像に含まれるため非表示
+.area-page-service__card-badge {
+  margin-top: 8px;
+  padding: 3px 16px;
+  border-radius: calc(infinity * 1px);
+  background-color: var(--accent);
+  color: var(--white);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 13px;
+  line-height: 1.5;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+.area-page-service__card-title {
+  margin-top: 8px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--accent-text);
+  text-align: center;
+
+  @media (max-width: 767px) {
+    margin-top: 0;
+    font-size: min(16px, calc(16 * 100 / var(--cq-ref-mobile) * 1cqi));
+    text-align: left;
+  }
+}
+
+.area-page-service__card-body {
+  margin-top: 8px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semibold);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #000;
+  text-align: center;
+
+  @media (max-width: 767px) {
+    margin-top: 6px;
+    font-size: min(11px, calc(11 * 100 / var(--cq-ref-mobile) * 1cqi));
+    text-align: left;
+  }
+}
+
+.area-page-service__card-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: stretch;
+  margin-top: 12px;
+
+  @media (max-width: 767px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-self: auto;
+    gap: 6px;
+    margin-top: 8px;
+  }
+}
+
+.area-page-service__card-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background-color: var(--tint);
+
+  @media (max-width: 767px) {
+    padding: 2px 10px 2px 5px;
+  }
+}
+
+.area-page-service__card-check-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  aspect-ratio: 1 / 1;
+  border-radius: calc(infinity * 1px);
+  background-color: var(--accent);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 4px;
+    width: 9px;
+    height: 5px;
+    border-bottom: 2px solid var(--white);
+    border-left: 2px solid var(--white);
+    transform: rotate(-50deg);
+    @media (max-width: 767px) {
+      top: 4px;
+      left: 4px;
+      width: 6px;
+      height: 3px;
+      border-bottom: 1px solid var(--white);
+      border-left: 1px solid var(--white);
+    }
+  }
+
+  @media (max-width: 767px) {
+    width: 13px;
+  }
+}
+
+.area-page-service__card-check-text {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semibold);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #000;
+
+  @media (max-width: 767px) {
+    font-size: min(10px, calc(10 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-service__card-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 250px;
+  min-height: 46px;
+  margin-top: 16px;
+  padding: 10px 32px;
+  border-radius: 5px;
+  background-color: var(--accent);
+  text-decoration: none;
+  transition: opacity var(--duration-base) ease;
+
+  @media (max-width: 767px) {
+    max-width: none;
+    min-height: 10px;
+    margin-top: 12px;
+    padding: 6px 16px;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--white);
+    border-right: 2px solid var(--white);
+    transform: translateY(-50%) rotate(45deg);
+
+    @media (max-width: 767px) {
+      width: 7px;
+      height: 7px;
+    }
+  }
+}
+
+.area-page-service__card-button-text {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--white);
+  @media (max-width: 767px) {
+    font-size: min(10px, calc(10 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-service__points {
+  max-width: 700px;
+  margin-top: 40px;
+  margin-inline: auto;
+  padding-block: 16px;
+  border-radius: 10px;
+  background-color: var(--white);
+
+  // PC は枠（シャドウ）なし。SP のみ枠を付ける
+  @media (max-width: 767px) {
+    margin-top: 10px;
+    padding: 16px 8px;
+    box-shadow: 0 0 10px rgba(80, 85, 90, 0.2);
+  }
+}
+
+.area-page-service__points-list {
+  display: flex;
+  justify-content: center;
+}
+
+.area-page-service__points-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  // 区切り線の両側の余白を均一にするため左右パディングを揃える
+  padding-inline: 30px;
+  border-left: 1px solid #e0e0e0;
+
+  @media (max-width: 767px) {
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    padding-inline: 4px;
+  }
+}
+
+.area-page-service__points-item:first-child {
+  border-left: none;
+}
+
+.area-page-service__points-icon {
+  width: auto;
+  height: 24px;
+
+  @media (max-width: 767px) {
+    height: 30px;
+  }
+}
+
+.area-page-service__points-title {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 16px;
+  line-height: 1.4;
+  color: #1761cc;
+
+  @media (max-width: 767px) {
+    font-size: min(10px, calc(10 * 100 / var(--cq-ref-mobile) * 1cqi));
+    text-align: center;
+  }
+}
+
+.area-page-service__points-desc {
+  display: none;
+
+  @media (max-width: 767px) {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--font-family-base);
+    font-weight: var(--font-weight-normal);
+    font-size: min(10px, calc(10 * 100 / var(--cq-ref-mobile) * 1cqi));
+    line-height: 1.5;
+    color: #666;
+    text-align: center;
+  }
+}
+
+.area-page-service__banner-link {
+  display: block;
+  margin-top: 50px;
+  transition: opacity var(--duration-base) ease;
+  max-width: 1019px;
+  margin-inline: auto;
+  @media (max-width: 767px) {
+    margin-top: 10px;
+  }
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+}
+
+/* ===============================================
+# 補助金相談バナー（テキスト版）／コイン画像＋見出し＋本文＋CTA
+=============================================== */
+.area-page-service__banner-link--subsidy {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "icon heading cta"
+    "icon lead    cta";
+  align-items: center;
+  column-gap: 28px;
+  row-gap: 4px;
+  // 他セクションのインナー（max-width 1040px − 左右 padding 20px = 1000px）に合わせる
+  max-width: 1000px;
+  padding: 18px 28px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  background-color: #fefcfa;
+
+  @media (max-width: 767px) {
+    // 画像（左）｜ 見出し＋本文の塊（右）を横並び、ボタンは下段で全幅
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "icon heading"
+      "icon lead"
+      "cta  cta";
+    column-gap: 12px;
+    row-gap: 6px;
+    padding: 16px 8px;
+  }
+}
+
+.area-page-service__banner-icon {
+  grid-area: icon;
+  width: 130px;
+  height: auto;
+
+  @media (max-width: 767px) {
+    width: 88px;
+  }
+}
+
+.area-page-service__banner-heading {
+  grid-area: heading;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 24px;
+  line-height: 1.4;
+  color: #0370cf;
+
+  @media (max-width: 767px) {
+    font-size: min(13px, calc(13 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-service__banner-lead {
+  grid-area: lead;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-normal);
+  font-size: 14px;
+  line-height: 1.8;
+
+  @media (max-width: 767px) {
+    font-size: min(10px, calc(10 * 100 / var(--cq-ref-mobile) * 1cqi));
+    line-height: 1.7;
+  }
+}
+
+.area-page-service__banner-cta {
+  grid-area: cta;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 48px 12px 28px;
+  border-radius: 8px;
+  background-color: var(--main-orange);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--white);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--white);
+    border-right: 2px solid var(--white);
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  @media (max-width: 767px) {
+    margin-top: 6px;
+    min-height: 46px;
+    padding: 12px 40px 12px 20px;
+    font-size: min(15px, calc(15 * 100 / var(--cq-ref-mobile) * 1cqi));
+
+    &::after {
+      right: 18px;
+    }
+  }
+}

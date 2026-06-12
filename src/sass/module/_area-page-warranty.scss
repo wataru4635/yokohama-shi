@@ -1,0 +1,276 @@
+@use "global"as *;
+
+.area-page-warranty {
+  // 全幅・横スクロール制御は inner-overflow ユーティリティに任せる
+  background-image: linear-gradient(to bottom, rgba(241, 249, 255, 0), #f1f9ff);
+  padding-block: 60px;
+
+  @media (max-width: 767px) {
+    padding-block: 40px;
+  }
+}
+
+.area-page-warranty__inner {
+  max-width: 1040px;
+  padding-inline: 20px;
+  margin-inline: auto;
+
+  @media (max-width: 767px) {
+    max-width: var(--max-width);
+    padding-inline: 16px;
+  }
+}
+
+.area-page-warranty__head {
+  text-align: center;
+}
+
+.area-page-warranty__lead {
+  margin-top: 13px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 14px;
+  line-height: 1.71;
+  color: #000;
+
+  @media (max-width: 767px) {
+    margin-top: 10px;
+    font-size: min(12px, calc(12 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+/* ===============================================
+# あんしん10年保証カード（商品保証＋工事保証）／中央に「+」画像／各画像は書き出し
+=============================================== */
+.area-page-warranty__cards {
+  position: relative;
+  display: flex;
+  gap: 28px;
+  max-width: 1000px;
+  margin-top: 35px;
+  margin-inline: auto;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    margin-top: 24px;
+  }
+}
+
+.area-page-warranty__card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 380px;
+  padding: 30px;
+  border: 4px solid #0374d2;
+  border-radius: 15px;
+  // 斜めストライプ背景（白 / #F3F9FE）。size を小さくすると線が細くなる
+  background-image: linear-gradient(-45deg, #fff 25%, #F3F9FE 25%, #F3F9FE 50%, #fff 50%, #fff 75%, #F3F9FE 75%, #F3F9FE);
+  background-size: 30px 30px;
+
+  @media (max-width: 767px) {
+    min-height: 0;
+    padding: 20px;
+    border-width: 3px;
+  }
+}
+
+.area-page-warranty__card-visual {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+}
+
+.area-page-warranty__card-img {
+  width: auto;
+  max-width: 49%;
+  height: auto;
+  max-height: 200px;
+
+  @media (max-width: 767px) {
+    max-height: 150px;
+  }
+}
+
+.area-page-warranty__card-text {
+  margin-top: auto;
+  padding-top: 24px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 18px;
+  line-height: 1.5;
+  color: #000;
+
+  @media (max-width: 767px) {
+    padding-top: 16px;
+    font-size: min(15px, calc(15 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+// マーカー（下線ハイライト）
+.area-page-warranty__card-marker {
+  display: inline;
+  background: linear-gradient(transparent 50%, rgba(255, 214, 0, 0.4) 50%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+// カード中央に重なる「+」アイコン（書き出し画像）
+.area-page-warranty__plus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 88px;
+  height: 88px;
+  background-image: url("../images/area/common/area-page-warranty-plus.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transform: translate(-50%, -50%);
+
+  @media (max-width: 767px) {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* ===============================================
+# 安さの秘密 / 顧客満足度 No.1（タイトル両端線＋画像＋テキスト／画像は書き出し）
+=============================================== */
+.area-page-warranty__points {
+  display: flex;
+  gap: 20px;
+  max-width: 1000px;
+  margin-top: 50px;
+  margin-inline: auto;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 40px;
+  }
+}
+
+.area-page-warranty__point {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+// 見出し（両端に二重線）
+.area-page-warranty__point-title {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  width: 100%;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-extrabold);
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  color: var(--main-blue);
+  text-align: center;
+  white-space: nowrap;
+
+  &::before,
+  &::after {
+    content: "";
+    flex-grow: 1;
+    height: 4px;
+    border-top: 1px solid var(--main-blue);
+    border-bottom: 1px solid var(--main-blue);
+  }
+}
+
+// 画像エリアの高さを min-height で左右統一し、低い方の画像は上下中央に寄せる
+.area-page-warranty__point-img-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 280px;
+  margin-top: 30px;
+
+  @media (max-width: 767px) {
+    min-height: 200px;
+    margin-top: 20px;
+  }
+}
+
+.area-page-warranty__point-img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.area-page-warranty__point-img--cost {
+  width: 67%;
+  @media (max-width: 767px) {
+    width: 70%;
+  }
+}
+
+.area-page-warranty__point-img--satisfaction {
+  width: 56%;
+  @media (max-width: 767px) {
+    width: 60%;
+  }
+}
+
+.area-page-warranty__point-body {
+  width: 100%;
+  max-width: 391px;
+  margin-top: 24px;
+}
+
+.area-page-warranty__point-text {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-normal);
+  font-size: 14px;
+  line-height: 1.71;
+  color: #000;
+
+  @media (max-width: 767px) {
+    font-size: min(13px, calc(13 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+// 顧客満足度ブロックのみ：お客様の声リンク（アイコンは書き出し画像）
+.area-page-warranty__point-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-normal);
+  font-size: 14px;
+  line-height: 1.71;
+  color: var(--main-navy-blue);
+  text-decoration: none;
+  transition: opacity var(--duration-base) ease;
+
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  @media (max-width: 767px) {
+    font-size: min(13px, calc(13 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-warranty__point-link-icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  background-image: url("../images/area/common/area-page-warranty-link-icon.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}

@@ -1,0 +1,134 @@
+@use "global"as *;
+
+.area-page-cta {
+  // 全幅・横スクロール制御は inner-overflow ユーティリティに任せる
+  margin-top: 5px;
+  background-color: #f0f1f5;
+}
+
+.area-page-cta__inner {
+  display: flex;
+  justify-content: center;
+  gap: 17px;
+  max-width: 1260px;
+  padding-block: 20px;
+  padding-inline: 20px;
+  margin-inline: auto;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: center;
+    gap: 17px;
+    max-width: 400px;
+    padding-block: 44px;
+    padding-inline: 16px;
+  }
+}
+
+.area-page-cta__btn {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 390px;
+  height: 78px;
+  padding-inline: 14px;
+  border-radius: 6px;
+  // ベタ塗りに上から黒→白のグラデを overlay 合成してわずかな光沢を出す（Figma 準拠）
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3));
+  background-blend-mode: overlay;
+  text-decoration: none;
+  transition: opacity var(--duration-base) ease;
+
+  @media (max-width: 767px) {
+    flex: none;
+    width: 100%;
+    max-width: 330px;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+}
+
+.area-page-cta__btn--tel {
+  background-color: #0374d1;
+}
+
+.area-page-cta__btn--line {
+  background-color: #06c755;
+}
+
+.area-page-cta__btn--mail {
+  background-color: #ff9900;
+}
+
+.area-page-cta__btn-icon {
+  position: absolute;
+  top: 50%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transform: translateY(-50%);
+
+  .area-page-cta__btn--tel & {
+    left: 54px;
+    width: 30px;
+    height: 29px;
+    background-image: url("../images/area/common/area-page-cta-icon-tel.svg");
+
+    @media (max-width: 767px) {
+      left: 21px;
+    }
+  }
+
+  .area-page-cta__btn--line & {
+    left: 50px;
+    width: 53px;
+    height: 55px;
+    background-image: url("../images/area/common/area-page-cta-icon-line.svg");
+
+    @media (max-width: 767px) {
+      left: 10px;
+    }
+  }
+
+  .area-page-cta__btn--mail & {
+    left: 73px;
+    width: 32px;
+    height: 26px;
+    background-image: url("../images/area/common/area-page-cta-icon-mail.svg");
+
+    @media (max-width: 767px) {
+      left: 20px;
+    }
+  }
+}
+
+.area-page-cta__btn-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--white);
+  text-align: center;
+}
+
+.area-page-cta__btn-main {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.area-page-cta__btn-sub {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}

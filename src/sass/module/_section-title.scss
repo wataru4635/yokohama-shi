@@ -1,0 +1,31 @@
+@use "global"as *;
+
+// セクション共通の見出し（30px ExtraBold ＋ アクセント青）。各セクションで共用
+.section-title {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-extrabold);
+  font-size: 30px;
+  line-height: 1.57;
+  letter-spacing: 0.05em;
+  color: #000;
+  text-align: center;
+
+  @media (max-width: 767px) {
+    font-size: min(24px, calc(24 * 100 / var(--cq-ref-mobile) * 1cqi));
+    line-height: 1.5;
+  }
+}
+
+.section-title__accent {
+  display: inline;
+  color: var(--main-blue);
+}
+
+// 長めの見出し用の小サイズ（SP はさらに小さく）
+.section-title--small {
+  font-size: 26px;
+
+  @media (max-width: 767px) {
+    font-size: min(18px, calc(18 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}

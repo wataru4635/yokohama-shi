@@ -1,0 +1,271 @@
+@use "global"as *;
+
+.area-page-construction {
+  border-top: 1px solid #d3d3d3;
+  background-image: linear-gradient(to bottom, rgba(241, 249, 255, 0), #f1f9ff);
+  padding-block: 60px;
+  @media (max-width: 767px) {
+    padding-block: 40px;
+    background-image: linear-gradient(to bottom, rgba(241, 249, 255, 0), #f1f9ff93);
+  }
+}
+
+.area-page-construction__inner {
+  max-width: 1180px;
+  padding-inline: 20px;
+  margin-inline: auto;
+
+  @media (max-width: 767px) {
+    max-width: var(--max-width);
+    padding-inline: 16px;
+  }
+}
+
+.area-page-construction__head {
+  text-align: center;
+}
+
+.area-page-construction__lead {
+  margin-top: 13px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 14px;
+  line-height: 1.71;
+  color: #000;
+
+  @media (max-width: 767px) {
+    margin-top: 10px;
+    font-size: min(12px, calc(12 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+/* ===============================================
+# 工事内容の表（左：標準工事／右：追加費用）／番号・テキストはコード、画像は書き出し
+=============================================== */
+.area-page-construction__table {
+  position: relative;
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+
+  // 中央の仕切り線（PC のみ）
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background-color: #b9b9b9;
+  }
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    gap: 16px;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+.area-page-construction__panel {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background-color: var(--panel-bg);
+
+  @media (max-width: 767px) {
+    padding: 12px;
+  }
+}
+
+// パネル別テーマ（アクセント色・背景・項目ボーダー）
+.area-page-construction__panel--standard {
+  --accent: #0d5fbb;
+  --panel-bg: #f1f7fd;
+  --item-border: #d3e4f7;
+  border: 1px solid #d3e4f7;
+}
+
+.area-page-construction__panel--additional {
+  --accent: #FE6C06;
+  --panel-bg: #fef8ee;
+  --item-border: #fbe3cb;
+  border: 1px solid #fbe3cb;
+}
+
+.area-page-construction__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.area-page-construction__panel-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  .area-page-construction__panel--standard & {
+    background-image: url("../images/area/common/area-page-construction-standard-icon.webp");
+  }
+
+  .area-page-construction__panel--additional & {
+    background-image: url("../images/area/common/area-page-construction-additional-icon.webp");
+  }
+
+  @media (max-width: 767px) {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.area-page-construction__panel-title {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--accent);
+
+  @media (max-width: 767px) {
+    font-size: min(16px, calc(16 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-construction__panel-list {
+  counter-reset: construction-item;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.area-page-construction__panel-item {
+  counter-increment: construction-item;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--item-border);
+  border-radius: 10px;
+  background-color: var(--white);
+
+  @media (max-width: 767px) {
+    padding: 8px 12px;
+  }
+}
+
+// 画像幅が項目ごとに異なるため、min幅の枠で囲み中央寄せ → 番号の開始位置を揃える
+.area-page-construction__panel-img-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 63px;
+
+  @media (max-width: 767px) {
+    min-width: 64px;
+  }
+}
+
+.area-page-construction__panel-img {
+  width: auto;
+  height: 52px;
+
+  @media (max-width: 767px) {
+    height: 48px;
+  }
+}
+
+.area-page-construction__panel-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: calc(infinity * 1px);
+  background-color: var(--accent);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--white);
+
+  &::before {
+    content: counter(construction-item);
+    // 数字が下寄りに見えるため少しだけ上へ寄せる
+    margin-top: -1px;
+  }
+
+  @media (max-width: 767px) {
+    width: 20px;
+    height: 20px;
+    font-size: min(12px, calc(12 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-construction__panel-text {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 14px;
+  line-height: 1.35;
+  color: #000;
+
+  @media (max-width: 767px) {
+    font-size: min(13px, calc(13 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+// 表下の注記（アイコン＋テキスト）。アイコンは書き出し画像
+.area-page-construction__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 30px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 14px;
+  line-height: 1.71;
+  color: #0b5bc8;
+  text-align: center;
+
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    background-image: url("../images/area/common/area-page-construction-note-icon.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    @media (max-width: 767px) {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  // SP は薄青背景・角丸の左寄せボックス（デザイン準拠）
+  @media (max-width: 767px) {
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 6px 18px;
+    border-radius: 5px;
+    background-color: #eef5fe;
+    font-size: min(13px, calc(13 * 100 / var(--cq-ref-mobile) * 1cqi));
+    line-height: 1.6;
+    text-align: left;
+  }
+}

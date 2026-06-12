@@ -1,0 +1,184 @@
+@use "global"as *;
+
+.area-page-housing {
+  // 全幅・横スクロール制御は inner-overflow ユーティリティに任せる
+  // 上が透明→下が淡いブルーへフェードする背景（Figma 準拠）
+  background-image: linear-gradient(to bottom, rgba(241, 249, 255, 0), #f1f9ff);
+}
+
+.area-page-housing__inner {
+  max-width: 1040px;
+  padding-block: 60px;
+  padding-inline: 20px;
+  margin-inline: auto;
+
+  @media (max-width: 767px) {
+    max-width: var(--max-width);
+    padding-block: 40px;
+    padding-inline: 16px;
+  }
+}
+
+.area-page-housing__head {
+  text-align: center;
+}
+
+.area-page-housing__lead {
+  margin-top: 5px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-normal);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #000;
+
+  @media (max-width: 767px) {
+    font-size: min(12px, calc(12 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-housing__cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 30px;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+}
+
+.area-page-housing__card {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  padding: 15px;
+  border-radius: 10px;
+  background-color: var(--white);
+  box-shadow: 0 0 10px rgba(80, 85, 90, 0.2);
+
+  @media (max-width: 767px) {
+    gap: 6px;
+    padding: 12px 5px;
+  }
+}
+
+.area-page-housing__card-img {
+  flex-shrink: 0;
+  width: 162px;
+
+  @media (max-width: 767px) {
+    width: 110px;
+  }
+}
+
+.area-page-housing__card-img img {
+  width: 100%;
+  height: auto;
+}
+
+.area-page-housing__card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.area-page-housing__card-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 20px;
+  line-height: 1.4;
+  margin-left: -35px;
+
+  @media (max-width: 767px) {
+    font-size: min(16px, calc(16 * 100 / var(--cq-ref-mobile) * 1cqi));
+    margin-left: -20px;
+  }
+}
+
+.area-page-housing__card-title-text {
+  margin-top: 2px;
+}
+
+.area-page-housing__card-title--coast {
+  color: #0d47a1;
+}
+
+.area-page-housing__card-title--detached {
+  color: #0a8030;
+}
+
+.area-page-housing__card-title--apartment {
+  color: #0d47a1;
+}
+
+.area-page-housing__card-title--aged {
+  color: var(--main-orange);
+}
+
+.area-page-housing__card-icon {
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  .area-page-housing__card-title--coast & {
+    width: 24px;
+    height: 30px;
+    background-image: url("../images/area/common/area-page-housing-icon-shield.webp");
+
+    @media (max-width: 767px) {
+      width: 23px;
+      height: 28px;
+    }
+  }
+
+  .area-page-housing__card-title--detached & {
+    width: 29px;
+    height: 27px;
+    background-image: url("../images/area/common/area-page-housing-icon-house.webp");
+
+    @media (max-width: 767px) {
+      width: 20px;
+      height: 25px;
+    }
+  }
+
+  .area-page-housing__card-title--apartment & {
+    width: 26px;
+    height: 28px;
+    background-image: url("../images/area/common/area-page-housing-icon-building.webp");
+
+    @media (max-width: 767px) {
+      width: 20px;
+      height: 25px;
+    }
+  }
+
+  .area-page-housing__card-title--aged & {
+    width: 27px;
+    height: 24px;
+    background-image: url("../images/area/common/area-page-housing-icon-wrench.webp");
+
+    @media (max-width: 767px) {
+      width: 20px;
+      height: 25px;
+    }
+  }
+}
+
+.area-page-housing__card-text {
+  margin-top: 10px;
+  font-family: var(--font-family-base);
+  font-size: 13px;
+  line-height: 1.7;
+  color: #000;
+  font-weight: var(--font-weight-semibold);
+
+  @media (max-width: 767px) {
+    margin-top: 8px;
+    font-size: min(11px, calc(11 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}

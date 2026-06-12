@@ -1,0 +1,102 @@
+@use "global"as *;
+
+.area-page-reasons {
+  // 全幅・横スクロール制御は inner-overflow ユーティリティに任せる
+  // 上端に区切り線、上が透明→下が淡いブルーへフェード（Figma 準拠）
+  border-top: 1px solid #d3d3d3;
+  background-image: linear-gradient(to bottom, rgba(241, 249, 255, 0), #f1f9ff);
+  padding-block: 60px;
+
+  @media (max-width: 767px) {
+    padding-block: 40px;
+  }
+}
+
+.area-page-reasons__inner {
+  max-width: 1060px;
+  padding-inline: 20px;
+  margin-inline: auto;
+
+  @media (max-width: 767px) {
+    max-width: var(--max-width);
+    padding-inline: 16px;
+  }
+}
+
+.area-page-reasons__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 30px;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 24px;
+  }
+}
+
+.area-page-reasons__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 14px;
+  border-radius: 10px;
+  background-color: var(--white);
+  box-shadow: 0 0 10px rgba(80, 85, 90, 0.2);
+
+  @media (max-width: 767px) {
+    padding: 14px 16px;
+  }
+}
+
+// アイコンは書き出し画像
+.area-page-reasons__icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: auto;
+
+  @media (max-width: 767px) {
+    width: 48px;
+  }
+}
+
+// 電卓アイコンは他より横長に見えるため 10px 細くする
+.area-page-reasons__icon--accounting {
+  width: 46px;
+
+  @media (max-width: 767px) {
+    width: 38px;
+  }
+}
+
+.area-page-reasons__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.area-page-reasons__title {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--main-blue);
+
+  @media (max-width: 767px) {
+    font-size: min(15px, calc(15 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-reasons__text {
+  margin-top: 6px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-normal);
+  font-size: 13px;
+  line-height: 1.62;
+  color: #000;
+
+  @media (max-width: 767px) {
+    margin-top: 4px;
+    font-size: min(12px, calc(12 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}

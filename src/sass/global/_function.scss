@@ -1,0 +1,42 @@
+@use "sass:math";
+
+// 数値のみを取り出す
+// 参照：https://css-tricks.com/snippets/sass/strip-unit-function/
+@function strip-unit($number) {
+  @if type-of($number) == "number" and not unitless($number) {
+    @return math.div($number, $number * 0 + 1);
+  }
+  @return $number;
+}
+
+
+@function vw($window_width, $size) {
+	@return math.div($size, $window_width) * 100vw;
+}
+
+// コンテナ幅（cqw）への変換。基準幅に対する割合で、container-type 指定の親に追従して伸縮する
+@function cqw($window_width, $size) {
+	@return math.div($size, $window_width) * 100cqw;
+}
+
+// remへの計算式（16pxを基準としている。10pxを基準とする場合は16を10に変更する）
+@function rem($pixels) {
+  @return math.div($pixels, 16) * 1rem;
+}
+
+@function myClamp($min, $max, $min-view-port: 320, $max-view-port: 1440) {
+  // ビューポート幅の差に対する増加率（単位は px/px なので無次元）
+  $variable-part: math.div($max - $min, $max-view-port - $min-view-port);
+  // 定数部分（px 単位）
+  $constant: $max - $max-view-port * $variable-part;
+
+  // 最小値と最大値は px 単位で固定
+  $min-px: $min * 1px;
+  $max-px: $max * 1px;
+
+  // 中間値は定数部分（px）と vw の変動分を足し合わせる
+  $variable-px: $constant * 1px;
+  $variable-vw: 100 * $variable-part * 1vw;
+
+  @return clamp($min-px, $variable-px + $variable-vw, $max-px);
+}

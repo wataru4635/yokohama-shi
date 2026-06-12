@@ -1,0 +1,260 @@
+@use "global"as *;
+
+.area-page-center {
+  // 全幅・横スクロール制御は inner-overflow ユーティリティに任せる
+  // 上端に区切り線、上が透明→下が淡いブルーへフェード（Figma 準拠）
+  border-top: 1px solid #d3d3d3;
+  background-image: linear-gradient(to bottom, rgba(241, 249, 255, 0), #f1f9ff);
+  padding-block: 60px;
+
+  @media (max-width: 767px) {
+    padding-block: 40px;
+  }
+}
+
+.area-page-center__inner {
+  max-width: 970px;
+  padding-inline: 20px;
+  margin-inline: auto;
+
+  @media (max-width: 767px) {
+    max-width: var(--max-width);
+    padding-inline: 16px;
+  }
+}
+
+/* ===============================================
+# 信頼性カード（保有資格 等）＋ スタッフ写真／アイコン・写真は書き出し
+=============================================== */
+.area-page-center__about {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 41px;
+  margin-top: 30px;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+.area-page-center__cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+
+  @media (max-width: 767px) {
+    gap: 8px;
+  }
+}
+
+.area-page-center__card {
+  position: relative;
+  padding: 14px;
+  border: 1px solid #c5d9f0;
+  border-radius: 8px;
+  background-color: var(--white);
+
+  @media (max-width: 767px) {
+    padding: 10px;
+  }
+}
+
+.area-page-center__card-title {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 16px;
+  line-height: 1.4;
+  color: #0374d2;
+
+  @media (max-width: 767px) {
+    font-size: min(14px, calc(14 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-center__card-text {
+  margin-top: 6px;
+  // 右下のアイコン画像に重ならないよう右側に余白を確保
+  padding-right: 72px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-normal);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #000;
+
+  @media (max-width: 767px) {
+    padding-right: 54px;
+    font-size: min(11px, calc(11 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+// アイコン画像（グラフィックのみ）＋下にラベルテキスト（コード）。右側中央に配置
+.area-page-center__card-icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 64px;
+  transform: translateY(-50%);
+
+  @media (max-width: 767px) {
+    right: 8px;
+    gap: 2px;
+    width: 50px;
+  }
+}
+
+.area-page-center__card-icon-img {
+  width: 42px;
+  height: auto;
+
+  @media (max-width: 767px) {
+    width: 35px;
+  }
+}
+
+.area-page-center__card-icon-label {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 10px;
+  line-height: 1.2;
+  color: #0374d2;
+  text-align: center;
+  white-space: nowrap;
+  margin-top: 2px;
+
+  @media (max-width: 767px) {
+    font-size: min(8px, calc(8 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-center__staff {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 318px;
+
+  @media (max-width: 767px) {
+    width: 100%;
+  }
+}
+
+.area-page-center__staff-img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.area-page-center__staff-caption {
+  margin-top: 10px;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 14px;
+  line-height: 1.4;
+  color: #0374d2;
+  text-align: center;
+
+  @media (max-width: 767px) {
+    font-size: min(13px, calc(13 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+/* ===============================================
+# 拠点情報（左：地図画像／右：事業所テーブル）／地図は書き出し、表はコード
+=============================================== */
+.area-page-center__office {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+
+  @media (max-width: 767px) {
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+// 地図＋ラベルは書き出した画像（PC / SP で差し替え）
+.area-page-center__map {
+  flex-shrink: 0;
+  width: 200px;
+
+  @media (max-width: 767px) {
+    width: 130px;
+  }
+}
+
+.area-page-center__map-img {
+  width: 100%;
+  height: auto;
+}
+
+// 枠線は「親の背景色＋1pxギャップ」で 1 本に見せる（罫線の重なり防止）
+.area-page-center__table {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #0374d2;
+  background-color: #0374d2;
+}
+
+.area-page-center__table-row {
+  display: flex;
+  gap: 1px;
+  background-color: #0374d2;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+  }
+}
+
+.area-page-center__table-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 150px;
+  padding: 14px;
+  background-color: #edf4fa;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-bold);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #0374d2;
+  text-align: center;
+
+  @media (max-width: 767px) {
+    width: 100%;
+    padding: 8px;
+    font-size: min(13px, calc(13 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
+
+.area-page-center__table-cell {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  background-color: var(--white);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-normal);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #000;
+
+  @media (max-width: 767px) {
+    padding: 8px 10px;
+    font-size: min(12px, calc(12 * 100 / var(--cq-ref-mobile) * 1cqi));
+  }
+}
